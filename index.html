@@ -1,0 +1,3818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notify - Complete Business Solution</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #4338ca;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --bg-body: #f3f4f6;
+            --border-color: #e5e7eb;
+            --sidebar-width: 280px;
+            --topbar-height: 64px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: #1f2937;
+            font-size: 0.9rem;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Components --- */
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+        }
+        
+        .btn-primary:hover { 
+            background-color: var(--primary-dark); 
+            border-color: var(--primary-dark);
+        }
+
+        .btn-success { background-color: var(--success); border-color: var(--success); }
+        .btn-warning { background-color: var(--warning); border-color: var(--warning); }
+        .btn-danger { background-color: var(--danger); border-color: var(--danger); }
+        .btn-info { background-color: var(--info); border-color: var(--info); }
+
+        .card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            background: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .hover-card:hover {
+            cursor: pointer;
+            border-color: var(--primary);
+        }
+
+        /* Badges */
+        .badge {
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .badge.bg-purple { background-color: #8b5cf6; }
+
+        /* --- Layout Structure --- */
+        .app-container { 
+            display: flex; 
+            min-height: 100vh; 
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            height: var(--topbar-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-item {
+            padding: 0.75rem 1.5rem;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            border-left-color: var(--primary);
+        }
+
+        .nav-section {
+            padding: 1rem 1.5rem 0.5rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .main-wrapper.expanded {
+            margin-left: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: var(--topbar-height);
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .search-bar {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 0.85rem;
+            transition: width 0.3s;
+        }
+
+        .search-bar:focus {
+            width: 400px;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Content Area */
+        .content-area { 
+            padding: 1.5rem; 
+            flex: 1;
+            background-color: var(--bg-body);
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            padding: 1.5rem;
+            border-radius: 10px;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .stats-card.primary::before { background-color: var(--primary); }
+        .stats-card.success::before { background-color: var(--success); }
+        .stats-card.warning::before { background-color: var(--warning); }
+        .stats-card.danger::before { background-color: var(--danger); }
+        .stats-card.info::before { background-color: var(--info); }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .stats-change {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .stats-change.positive { color: var(--success); }
+        .stats-change.negative { color: var(--danger); }
+
+        /* Tables */
+        .data-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .table-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: var(--secondary);
+            border-top: none;
+            padding: 1rem;
+            background: #f8fafc;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 1rem;
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        /* Activity Timeline */
+        .activity-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .activity-timeline::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.85rem;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--bg-body);
+        }
+
+        .timeline-content {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Kanban Board */
+        .kanban-board {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+
+        .kanban-column {
+            min-width: 300px;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .kanban-column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .kanban-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            cursor: move;
+        }
+
+        .kanban-card:hover {
+            border-color: var(--primary);
+        }
+
+        /* Email Builder */
+        .builder-container {
+            display: flex;
+            height: calc(100vh - 140px);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .tools-panel {
+            width: 240px;
+            background: #f8fafc;
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .canvas-area {
+            flex: 1;
+            background: #e2e8f0;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .email-canvas {
+            width: 600px;
+            min-height: 800px;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .properties-panel {
+            width: 280px;
+            background: white;
+            border-left: 1px solid var(--border-color);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .canvas-block {
+            position: relative;
+            border: 2px solid transparent;
+            margin: 5px;
+        }
+        
+        .canvas-block:hover { border-color: #93c5fd; cursor: pointer; }
+        .canvas-block.selected { border-color: var(--primary); z-index: 10; }
+
+        .draggable-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: grab;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .draggable-item:hover { 
+            border-color: var(--primary); 
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Notification Center */
+        .notification-center {
+            position: fixed;
+            top: var(--topbar-height);
+            right: -400px;
+            width: 380px;
+            height: calc(100vh - var(--topbar-height));
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .notification-center.show {
+            right: 0;
+        }
+
+        /* Ticket Card */
+        .ticket-card {
+            border-left: 4px solid;
+            transition: all 0.2s;
+        }
+
+        .ticket-card:hover {
+            transform: translateX(5px);
+        }
+
+        .ticket-card.priority-high { border-left-color: var(--danger); }
+        .ticket-card.priority-medium { border-left-color: var(--warning); }
+        .ticket-card.priority-low { border-left-color: var(--success); }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .sidebar { 
+                transform: translateX(-100%); 
+            }
+            .sidebar.show { 
+                transform: translateX(0); 
+            }
+            .main-wrapper { 
+                margin-left: 0; 
+            }
+            .main-wrapper.expanded {
+                margin-left: 0;
+            }
+            .search-bar {
+                width: 200px;
+            }
+            .search-bar:focus {
+                width: 250px;
+            }
+            .kanban-board {
+                flex-direction: column;
+            }
+            .kanban-column {
+                min-width: 100%;
+            }
+            .builder-container {
+                flex-direction: column;
+                height: auto;
+            }
+            .tools-panel, .properties-panel {
+                width: 100%;
+                height: auto;
+                max-height: 300px;
+            }
+            .topbar {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-area {
+                padding: 1rem;
+            }
+            .stats-card {
+                margin-bottom: 1rem;
+            }
+            .notification-center {
+                width: 100%;
+                right: -100%;
+            }
+            .search-bar {
+                width: 150px;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        /* Tab Navigation */
+        .nav-pills .nav-link {
+            color: var(--secondary);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Progress bars */
+        .progress {
+            background-color: #e5e7eb;
+            border-radius: 4px;
+        }
+
+        /* List groups */
+        .list-group-item {
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+        }
+
+        .list-group-item:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Alert */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            padding: 1rem;
+        }
+
+        /* Input groups */
+        .input-group .form-control {
+            border-right: none;
+        }
+
+        .input-group .btn {
+            border-left: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-layer-group text-primary fa-lg me-2"></i>
+                <span class="fw-bold fs-5">Notify</span>
+            </div>
+            
+            <nav class="mt-3 flex-grow-1">
+                <div class="nav-section">Dashboard</div>
+                <a href="#" class="nav-item active" onclick="navTo('dashboard', this)">
+                    <i class="fas fa-th-large"></i> Launchpad
+                </a>
+                
+                <div class="nav-section mt-3">CRM & Sales</div>
+                <a href="#" class="nav-item" onclick="navTo('contacts', this)">
+                    <i class="fas fa-users"></i> Kontak Pelanggan
+                </a>
+                <a href="#" class="nav-item" onclick="navTo('pipeline', this)">
+                    <i class="fas fa-funnel-dollar"></i> Sales Pipeline
+                </a>
+                <a href="#" class="nav-item" onclick="navTo('leads', this)">
+                    <i class="fas fa-bullseye"></i> Pelacakan Prospek
+                </a>
+                
+                <div class="nav-section mt-3">Marketing</div>
+                <a href="#" class="nav-item" onclick="navTo('campaigns', this)">
+                    <i class="fas fa-bullhorn"></i> Campaign
+                </a>
+                <a href="#" class="nav-item" onclick="navTo('campaign-history', this)">
+                    <i class="fas fa-history"></i> Riwayat Email
+                </a>
+                
+                <div class="nav-section mt-3">Customer Service</div>
+                <a href="#" class="nav-item" onclick="navTo('tickets', this)">
+                    <i class="fas fa-ticket-alt"></i> Support Tickets
+                </a>
+                <a href="#" class="nav-item" onclick="navTo('omnichannel', this)">
+                    <i class="fas fa-comments"></i> Omnichannel
+                </a>
+                
+                <div class="nav-section mt-3">Analytics</div>
+                <a href="#" class="nav-item" onclick="navTo('reports', this)">
+                    <i class="fas fa-chart-bar"></i> Laporan & Analitik
+                </a>
+                <a href="#" class="nav-item" onclick="navTo('insights', this)">
+                    <i class="fas fa-lightbulb"></i> Business Insights
+                </a>
+                
+                <div class="nav-section mt-3">Settings</div>
+                <a href="#" class="nav-item" onclick="navTo('settings', this)">
+                    <i class="fas fa-cog"></i> Pengaturan Sistem
+                </a>
+                <a href="#" class="nav-item" onclick="navTo('mobile', this)">
+                    <i class="fas fa-mobile-alt"></i> Akses Mobile
+                </a>
+            </nav>
+
+            <div class="p-3 border-top border-dark">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                        AD
+                    </div>
+                    <div style="line-height: 1.2;">
+                        <div class="fw-bold text-sm">Admin User</div>
+                        <small class="text-muted" style="font-size: 11px;">admin@Notify.com</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrapper" id="main-wrapper">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-light d-lg-none" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="position-relative">
+                        <i class="fas fa-search position-absolute text-muted" style="top: 10px; left: 10px; font-size: 0.8rem;"></i>
+                        <input type="text" class="search-bar ps-4" placeholder="Cari kontak, campaign, atau fitur...">
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Quick Actions -->
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary btn-sm" onclick="quickAction('add-contact')">
+                            <i class="fas fa-plus me-1"></i> Kontak Baru
+                        </button>
+                        <button class="btn btn-outline-success btn-sm" onclick="quickAction('create-ticket')">
+                            <i class="fas fa-ticket-alt me-1"></i> Ticket Baru
+                        </button>
+                        <button class="btn btn-outline-warning btn-sm" onclick="quickAction('create-campaign')">
+                            <i class="fas fa-bullhorn me-1"></i> Campaign
+                        </button>
+                    </div>
+                    
+                    <!-- Notifications -->
+                    <div class="position-relative">
+                        <button class="btn btn-light position-relative rounded-circle" 
+                                style="width: 40px; height: 40px;"
+                                onclick="toggleNotifications()">
+                            <i class="far fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notification-count">
+                                3
+                            </span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="dropdown">
+                        <button class="btn btn-light rounded-circle" 
+                                style="width: 40px; height: 40px;"
+                                data-bs-toggle="dropdown">
+                            <i class="far fa-user"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i> Pengaturan</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notification Center -->
+            <div class="notification-center" id="notification-center">
+                <div class="p-3 border-bottom">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Notifikasi</h5>
+                        <button class="btn btn-sm btn-light" onclick="toggleNotifications()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-3" id="notification-list">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page-view active">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Selamat Pagi, Admin!</h4>
+                            <p class="text-muted mb-0">Ringkasan performa bisnis hari ini</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <select class="form-select form-select-sm" style="width: 150px;" id="dashboard-period">
+                                <option>Hari ini</option>
+                                <option>Minggu ini</option>
+                                <option selected>Bulan ini</option>
+                                <option>Tahun ini</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm" onclick="refreshDashboard()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card primary">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <div class="stats-number" id="total-revenue">Rp 142.5jt</div>
+                                        <div class="stats-label">Total Revenue</div>
+                                        <div class="stats-change positive">
+                                            <i class="fas fa-arrow-up me-1"></i> 18.2% dari bulan lalu
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chart-line fa-2x text-primary opacity-25"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card success">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <div class="stats-number" id="total-contacts">1,248</div>
+                                        <div class="stats-label">Total Kontak</div>
+                                        <div class="stats-change positive">
+                                            <i class="fas fa-arrow-up me-1"></i> 12.5% dari bulan lalu
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-users fa-2x text-success opacity-25"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card warning">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <div class="stats-number" id="active-leads">84</div>
+                                        <div class="stats-label">Prospek Aktif</div>
+                                        <div class="stats-change positive">
+                                            <i class="fas fa-arrow-up me-1"></i> 8.3% dari minggu lalu
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-bullseye fa-2x text-warning opacity-25"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card danger">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <div class="stats-number" id="open-tickets">12</div>
+                                        <div class="stats-label">Tiket Terbuka</div>
+                                        <div class="stats-change negative">
+                                            <i class="fas fa-arrow-down me-1"></i> 3.2% dari kemarin
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-ticket-alt fa-2x text-danger opacity-25"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row mb-4">
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="card-title mb-0">Performa Sales Pipeline</h5>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-secondary active" onclick="updatePipelineChart('30days')">30 Hari</button>
+                                            <button class="btn btn-outline-secondary" onclick="updatePipelineChart('90days')">90 Hari</button>
+                                            <button class="btn btn-outline-secondary" onclick="updatePipelineChart('1year')">1 Tahun</button>
+                                        </div>
+                                    </div>
+                                    <canvas id="salesChart" height="250"></canvas>
+                                    <div class="mt-3 small text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Pipeline menampilkan pergerakan deal dari lead hingga closing
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Lead Sources</h5>
+                                    <canvas id="leadSourceChart" height="250"></canvas>
+                                    <div class="row mt-3">
+                                        <div class="col-6">
+                                            <div class="text-center">
+                                                <div class="fw-bold text-primary">42%</div>
+                                                <small class="text-muted">Website</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="text-center">
+                                                <div class="fw-bold text-success">28%</div>
+                                                <small class="text-muted">Referral</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity & Quick Stats -->
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="card-title mb-0">Aktivitas Terbaru</h5>
+                                        <button class="btn btn-sm btn-link" onclick="navTo('reports')">Lihat Semua</button>
+                                    </div>
+                                    <div class="activity-timeline" id="recent-activities">
+                                        <!-- Activities will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Campaign Performance</h5>
+                                    <div id="campaign-performance">
+                                        <!-- Campaign data will be loaded here -->
+                                    </div>
+                                    <div class="mt-4">
+                                        <button class="btn btn-primary w-100" onclick="navTo('campaign-history')">
+                                            <i class="fas fa-history me-2"></i>Lihat Riwayat Campaign
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacts Management Page -->
+                <div id="page-contacts" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Manajemen Kontak Pelanggan</h4>
+                            <p class="text-muted mb-0">Kelola database pelanggan dan prospek</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary" onclick="importContacts()">
+                                <i class="fas fa-upload me-1"></i> Import
+                            </button>
+                            <button class="btn btn-primary" onclick="showAddContactModal()">
+                                <i class="fas fa-plus me-1"></i> Tambah Kontak
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" placeholder="Cari nama/email..." id="contact-search">
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" id="contact-status-filter">
+                                        <option value="">Semua Status</option>
+                                        <option value="customer">Customer</option>
+                                        <option value="lead">Lead</option>
+                                        <option value="prospect">Prospek</option>
+                                        <option value="inactive">Tidak Aktif</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" id="contact-source-filter">
+                                        <option value="">Semua Sumber</option>
+                                        <option value="website">Website</option>
+                                        <option value="referral">Referral</option>
+                                        <option value="campaign">Campaign</option>
+                                        <option value="social">Social Media</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-outline-secondary w-100" onclick="resetContactFilters()">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                </div>
+                                <div class="col-md-3 text-end">
+                                    <div class="btn-group">
+                                        <button class="btn btn-outline-secondary active" onclick="setContactView('table')">
+                                            <i class="fas fa-table"></i>
+                                        </button>
+                                        <button class="btn btn-outline-secondary" onclick="setContactView('grid')">
+                                            <i class="fas fa-th-large"></i>
+                                        </button>
+                                        <button class="btn btn-outline-secondary" onclick="exportContacts()">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contacts Table View -->
+                    <div id="contacts-table-view">
+                        <div class="data-table">
+                            <div class="table-header">
+                                <h5>Daftar Pelanggan (<span id="contact-count">0</span> total)</h5>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="select-all-contacts">
+                                    <label class="form-check-label" for="select-all-contacts">
+                                        Pilih Semua
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th width="50"></th>
+                                            <th>Nama</th>
+                                            <th>Email</th>
+                                            <th>Telepon</th>
+                                            <th>Perusahaan</th>
+                                            <th>Segmentasi</th>
+                                            <th>Status</th>
+                                            <th>Terakhir Kontak</th>
+                                            <th>Nilai Transaksi</th>
+                                            <th class="text-end">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contacts-table-body">
+                                        <!-- Contacts will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contacts Grid View (Hidden by default) -->
+                    <div id="contacts-grid-view" style="display: none;">
+                        <div class="row" id="contacts-grid">
+                            <!-- Contact cards will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline Management Page -->
+                <div id="page-pipeline" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Sales Pipeline Management</h4>
+                            <p class="text-muted mb-0">Kelola dan monitor semua deal dalam pipeline</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddDealModal()">
+                            <i class="fas fa-plus me-1"></i> Deal Baru
+                        </button>
+                    </div>
+
+                    <!-- Pipeline Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card primary">
+                                <div class="stats-number" id="total-deals">48</div>
+                                <div class="stats-label">Total Deals</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card warning">
+                                <div class="stats-number" id="pipeline-value">Rp 850jt</div>
+                                <div class="stats-label">Nilai Pipeline</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card success">
+                                <div class="stats-number" id="won-deals">18</div>
+                                <div class="stats-label">Deals Won</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card info">
+                                <div class="stats-number" id="conversion-rate">37.5%</div>
+                                <div class="stats-label">Conversion Rate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Stages -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Pipeline Stages</h5>
+                            <div class="kanban-board" id="pipeline-stages">
+                                <!-- Pipeline stages will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deals Table -->
+                    <div class="data-table">
+                        <div class="table-header">
+                            <h5>Semua Deals</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="exportPipeline()">
+                                <i class="fas fa-download me-1"></i> Export
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Deal Name</th>
+                                        <th>Company</th>
+                                        <th>Stage</th>
+                                        <th>Value</th>
+                                        <th>Probability</th>
+                                        <th>Sales Rep</th>
+                                        <th>Created</th>
+                                        <th>Expected Close</th>
+                                        <th class="text-end">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pipeline-table">
+                                    <!-- Deals will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leads Tracking Page -->
+                <div id="page-leads" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Pelacakan Prospek</h4>
+                            <p class="text-muted mb-0">Kelola dan lacak prospek sales</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddLeadModal()">
+                            <i class="fas fa-plus me-1"></i> Tambah Prospek
+                        </button>
+                    </div>
+
+                    <!-- Leads Pipeline -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Sales Pipeline</h5>
+                            <div class="kanban-board" id="leads-pipeline">
+                                <!-- Pipeline columns will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leads Table -->
+                    <div class="data-table">
+                        <div class="table-header">
+                            <h5>Daftar Prospek</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="exportLeads()">
+                                <i class="fas fa-download me-1"></i> Export
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Prospek</th>
+                                        <th>Perusahaan</th>
+                                        <th>Nilai Potensial</th>
+                                        <th>Stage</th>
+                                        <th>Sales Owner</th>
+                                        <th>Tanggal Dibuat</th>
+                                        <th>Estimasi Close</th>
+                                        <th class="text-end">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leads-table">
+                                    <!-- Leads will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaign Management Page -->
+                <div id="page-campaigns" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Manajemen Campaign</h4>
+                            <p class="text-muted mb-0">Buat dan kelola campaign marketing</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="navTo('builder')">
+                            <i class="fas fa-plus me-1"></i> Campaign Baru
+                        </button>
+                    </div>
+
+                    <!-- Campaign Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card primary">
+                                <div class="stats-number" id="total-campaigns">24</div>
+                                <div class="stats-label">Total Campaign</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card success">
+                                <div class="stats-number" id="campaign-sent">1,248</div>
+                                <div class="stats-label">Email Terkirim</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card warning">
+                                <div class="stats-number" id="open-rate">42.8%</div>
+                                <div class="stats-label">Open Rate</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card info">
+                                <div class="stats-number" id="click-rate">12.5%</div>
+                                <div class="stats-label">Click Rate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Campaigns -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Campaign Aktif</h5>
+                            <div class="row" id="active-campaigns">
+                                <!-- Active campaigns will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Templates -->
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Template Campaign</h5>
+                            <div class="row" id="campaign-templates">
+                                <!-- Campaign templates will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaign History Page -->
+                <div id="page-campaign-history" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Riwayat Email Campaign</h4>
+                            <p class="text-muted mb-0">Kelola dan lihat semua campaign yang telah dikirim</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="navTo('builder')">
+                            <i class="fas fa-plus me-1"></i> Buat Campaign Baru
+                        </button>
+                    </div>
+
+                    <!-- Campaign Table -->
+                    <div class="data-table">
+                        <div class="table-header">
+                            <h5>Daftar Campaign</h5>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary active" onclick="filterCampaigns('all')">All</button>
+                                <button class="btn btn-outline-secondary" onclick="filterCampaigns('sent')">Sent</button>
+                                <button class="btn btn-outline-secondary" onclick="filterCampaigns('scheduled')">Scheduled</button>
+                                <button class="btn btn-outline-secondary" onclick="filterCampaigns('draft')">Draft</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Campaign</th>
+                                        <th>Tipe</th>
+                                        <th>Status</th>
+                                        <th>Target Audience</th>
+                                        <th>Sent/Total</th>
+                                        <th>Open Rate</th>
+                                        <th>Click Rate</th>
+                                        <th>Tanggal Kirim</th>
+                                        <th class="text-end">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="campaign-history-table">
+                                    <!-- Campaigns will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Builder Page -->
+                <div id="page-builder" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-0">Email Builder</h4>
+                            <small class="text-muted">Drag elemen dari kiri, edit properti di kanan.</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-danger btn-sm" onclick="clearCanvas()">Reset</button>
+                            <button class="btn btn-success btn-sm" onclick="saveCampaign()"><i class="fas fa-save me-1"></i> Simpan Campaign</button>
+                        </div>
+                    </div>
+
+                    <div class="builder-container">
+                        <div class="tools-panel">
+                            <p class="text-uppercase fw-bold text-muted" style="font-size: 11px;">Components</p>
+                            <div class="draggable-item" draggable="true" data-type="header"><i class="fas fa-heading"></i> Header Text</div>
+                            <div class="draggable-item" draggable="true" data-type="paragraph"><i class="fas fa-align-left"></i> Paragraph</div>
+                            <div class="draggable-item" draggable="true" data-type="button"><i class="fas fa-square"></i> Button CTA</div>
+                            <div class="draggable-item" draggable="true" data-type="image"><i class="fas fa-image"></i> Image Box</div>
+                            <div class="draggable-item" draggable="true" data-type="divider"><i class="fas fa-minus"></i> Divider</div>
+                        </div>
+
+                        <div class="canvas-area" onclick="deselectBlock(event)">
+                            <div id="email-canvas" class="email-canvas" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <div class="text-center p-5 text-muted empty-state">
+                                    <i class="fas fa-arrow-left fa-2x mb-3"></i>
+                                    <p>Drag & Drop elemen ke sini untuk memulai desain.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="properties-panel" id="properties-panel">
+                            <div class="text-center text-muted mt-5">
+                                <i class="fas fa-mouse-pointer mb-2"></i>
+                                <p class="small">Klik blok di canvas untuk melihat pengaturan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Omnichannel Page -->
+                <div id="page-omnichannel" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Omnichannel Support</h4>
+                            <p class="text-muted mb-0">Kelola semua channel komunikasi pelanggan dalam satu platform</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showNewConversationModal()">
+                            <i class="fas fa-plus me-1"></i> Percakapan Baru
+                        </button>
+                    </div>
+
+                    <!-- Channel Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-2 col-sm-4">
+                            <div class="card text-center">
+                                <div class="card-body py-3">
+                                    <i class="fab fa-whatsapp fa-2x text-success mb-2"></i>
+                                    <div class="fw-bold">42</div>
+                                    <small class="text-muted">WhatsApp</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <div class="card text-center">
+                                <div class="card-body py-3">
+                                    <i class="fas fa-sms fa-2x text-info mb-2"></i>
+                                    <div class="fw-bold">28</div>
+                                    <small class="text-muted">SMS</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <div class="card text-center">
+                                <div class="card-body py-3">
+                                    <i class="fab fa-facebook-messenger fa-2x text-primary mb-2"></i>
+                                    <div class="fw-bold">35</div>
+                                    <small class="text-muted">Messenger</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <div class="card text-center">
+                                <div class="card-body py-3">
+                                    <i class="fas fa-comment-alt fa-2x text-warning mb-2"></i>
+                                    <div class="fw-bold">19</div>
+                                    <small class="text-muted">Live Chat</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <div class="card text-center">
+                                <div class="card-body py-3">
+                                    <i class="fas fa-envelope fa-2x text-danger mb-2"></i>
+                                    <div class="fw-bold">56</div>
+                                    <small class="text-muted">Email</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <div class="card text-center">
+                                <div class="card-body py-3">
+                                    <i class="fas fa-phone-alt fa-2x text-secondary mb-2"></i>
+                                    <div class="fw-bold">23</div>
+                                    <small class="text-muted">Telepon</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversations -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="mb-0">Percakapan Aktif</h6>
+                                </div>
+                                <div class="list-group list-group-flush" id="active-conversations">
+                                    <!-- Active conversations will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Chat Conversation</h6>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-secondary"><i class="fas fa-paperclip"></i></button>
+                                            <button class="btn btn-outline-secondary"><i class="fas fa-phone"></i></button>
+                                            <button class="btn btn-outline-secondary"><i class="fas fa-user-plus"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body" style="height: 400px; overflow-y: auto;" id="chat-messages">
+                                    <!-- Chat messages will be loaded here -->
+                                </div>
+                                <div class="card-footer">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Ketik pesan...">
+                                        <button class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports & Analytics Page -->
+                <div id="page-reports" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Laporan & Analitik</h4>
+                            <p class="text-muted mb-0">Analisis data dan performa bisnis</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary" onclick="generateReport()">
+                                <i class="fas fa-file-export me-1"></i> Export PDF
+                            </button>
+                            <button class="btn btn-primary" onclick="scheduleReport()">
+                                <i class="fas fa-calendar-alt me-1"></i> Jadwalkan Laporan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Filters -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label">Periode</label>
+                                    <select class="form-select" id="report-period">
+                                        <option value="today">Hari Ini</option>
+                                        <option value="week">Minggu Ini</option>
+                                        <option value="month" selected>Bulan Ini</option>
+                                        <option value="quarter">Kuartal Ini</option>
+                                        <option value="year">Tahun Ini</option>
+                                        <option value="custom">Custom</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Tipe Laporan</label>
+                                    <select class="form-select" id="report-type">
+                                        <option value="sales">Sales Performance</option>
+                                        <option value="marketing">Marketing Campaign</option>
+                                        <option value="customer">Customer Analytics</option>
+                                        <option value="financial">Financial Report</option>
+                                        <option value="support">Support Performance</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Metrik</label>
+                                    <select class="form-select" id="report-metric">
+                                        <option value="revenue">Revenue</option>
+                                        <option value="leads">Leads</option>
+                                        <option value="conversion">Conversion Rate</option>
+                                        <option value="satisfaction">Customer Satisfaction</option>
+                                        <option value="retention">Retention Rate</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button class="btn btn-primary w-100" onclick="loadReport()">
+                                        <i class="fas fa-chart-bar me-1"></i> Generate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Charts -->
+                    <div class="row mb-4">
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Revenue Trend</h5>
+                                    <canvas id="revenueChart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Customer Segmentation</h5>
+                                    <canvas id="segmentationChart" height="300"></canvas>
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span><i class="fas fa-circle text-primary me-1"></i> Platinum</span>
+                                            <span class="fw-bold">15%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span><i class="fas fa-circle text-success me-1"></i> Gold</span>
+                                            <span class="fw-bold">25%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span><i class="fas fa-circle text-warning me-1"></i> Silver</span>
+                                            <span class="fw-bold">35%</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span><i class="fas fa-circle text-secondary me-1"></i> Bronze</span>
+                                            <span class="fw-bold">25%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Reports -->
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Detailed Analytics</h5>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Metrik</th>
+                                            <th>Current</th>
+                                            <th>Previous</th>
+                                            <th>Change</th>
+                                            <th>Trend</th>
+                                            <th>Target</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="analytics-table">
+                                        <!-- Analytics data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Insights Page -->
+                <div id="page-insights" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Business Insights</h4>
+                            <p class="text-muted mb-0">Analisis mendalam dan rekomendasi untuk bisnis Anda</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="refreshInsights()">
+                            <i class="fas fa-sync-alt me-1"></i> Refresh Insights
+                        </button>
+                    </div>
+
+                    <!-- Insights Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start gap-3 mb-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="card-title mb-1">Growth Opportunity</h5>
+                                            <p class="text-muted small">Potensi peningkatan revenue 25%</p>
+                                        </div>
+                                    </div>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Upsell ke 42 customer Platinum</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Retensi 15 customer yang berisiko churn</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i> Konversi 28 leads qualified</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start gap-3 mb-3">
+                                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="card-title mb-1">Risk Alert</h5>
+                                            <p class="text-muted small">Perhatian: Customer churn meningkat</p>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-warning">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>15% customer</strong> menunjukkan tanda-tanda akan berhenti berlangganan dalam 30 hari mendatang.
+                                    </div>
+                                    <button class="btn btn-outline-warning w-100" onclick="navTo('contacts')">
+                                        <i class="fas fa-users me-1"></i> Review Customer Berisiko
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start gap-3 mb-3">
+                                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="card-title mb-1">Optimization Tips</h5>
+                                            <p class="text-muted small">Rekomendasi untuk efisiensi</p>
+                                        </div>
+                                    </div>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><i class="fas fa-bolt text-warning me-2"></i> Response time support bisa dipercepat 30%</li>
+                                        <li class="mb-2"><i class="fas fa-bolt text-warning me-2"></i> Email open rate bisa ditingkatkan dengan personalisasi</li>
+                                        <li><i class="fas fa-bolt text-warning me-2"></i> Lead conversion rate optimal antara jam 10-12 pagi</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Insights -->
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Top Performing Campaigns</h5>
+                                    <div class="list-group list-group-flush">
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Welcome Series</h6>
+                                                <small class="text-muted">Conversion rate: 28.5%</small>
+                                            </div>
+                                            <span class="badge bg-success">Rp 125jt</span>
+                                        </div>
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Promo Q4 2024</h6>
+                                                <small class="text-muted">Conversion rate: 22.3%</small>
+                                            </div>
+                                            <span class="badge bg-success">Rp 89jt</span>
+                                        </div>
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Product Update</h6>
+                                                <small class="text-muted">Open rate: 65.2%</small>
+                                            </div>
+                                            <span class="badge bg-warning">Rp 42jt</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Revenue Predictions</h5>
+                                    <div class="mb-4">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Next Month Prediction</span>
+                                            <span class="fw-bold text-primary">Rp 168jt</span>
+                                        </div>
+                                        <div class="progress" style="height: 10px;">
+                                            <div class="progress-bar bg-primary" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Next Quarter Prediction</span>
+                                            <span class="fw-bold text-success">Rp 520jt</span>
+                                        </div>
+                                        <div class="progress" style="height: 10px;">
+                                            <div class="progress-bar bg-success" style="width: 78%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-chart-line me-2"></i>
+                                        <strong>Trend positif:</strong> Revenue diprediksi tumbuh 18% di kuartal depan.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Tickets Page -->
+                <div id="page-tickets" class="page-view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Manajemen Support Tickets</h4>
+                            <p class="text-muted mb-0">Kelola tiket layanan pelanggan</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showCreateTicketModal()">
+                            <i class="fas fa-plus me-1"></i> Buat Ticket
+                        </button>
+                    </div>
+
+                    <!-- Ticket Stats -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card primary">
+                                <div class="stats-number" id="total-tickets">48</div>
+                                <div class="stats-label">Total Tickets</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card warning">
+                                <div class="stats-number" id="open-tickets-count">12</div>
+                                <div class="stats-label">Open</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card success">
+                                <div class="stats-number" id="resolved-tickets">32</div>
+                                <div class="stats-label">Resolved</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stats-card danger">
+                                <div class="stats-number" id="overdue-tickets">4</div>
+                                <div class="stats-label">Overdue</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tickets Table -->
+                    <div class="data-table">
+                        <div class="table-header">
+                            <h5>Daftar Tickets</h5>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary active" onclick="filterTickets('all')">All</button>
+                                <button class="btn btn-outline-secondary" onclick="filterTickets('open')">Open</button>
+                                <button class="btn btn-outline-secondary" onclick="filterTickets('resolved')">Resolved</button>
+                                <button class="btn btn-outline-secondary" onclick="filterTickets('high')">High Priority</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Subject</th>
+                                        <th>Customer</th>
+                                        <th>Status</th>
+                                        <th>Priority</th>
+                                        <th>Agent</th>
+                                        <th>Created</th>
+                                        <th class="text-end">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tickets-table">
+                                    <!-- Tickets will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="page-settings" class="page-view">
+                    <h4 class="fw-bold mb-4">Pengaturan Sistem</h4>
+                    
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="nav flex-column nav-pills me-3" id="settings-tab" role="tablist">
+                                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#general">Umum</button>
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#users">Pengguna</button>
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#email">Email</button>
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#integrations">Integrasi</button>
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#security">Keamanan</button>
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#notifications">Notifikasi</button>
+                                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#backup">Backup</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-9">
+                            <div class="tab-content" id="settings-content">
+                                <div class="tab-pane fade show active" id="general">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-4">Pengaturan Umum</h5>
+                                            <form id="general-settings-form">
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-3 col-form-label">Nama Perusahaan</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="text" class="form-control" value="Notify">
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-3 col-form-label">Timezone</label>
+                                                    <div class="col-sm-9">
+                                                        <select class="form-select">
+                                                            <option>Asia/Jakarta (WIB)</option>
+                                                            <option>Asia/Makassar (WITA)</option>
+                                                            <option>Asia/Jayapura (WIT)</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <label class="col-sm-3 col-form-label">Currency</label>
+                                                    <div class="col-sm-9">
+                                                        <select class="form-select">
+                                                            <option>IDR - Indonesian Rupiah</option>
+                                                            <option>USD - US Dollar</option>
+                                                            <option>SGD - Singapore Dollar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="text-end">
+                                                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="users">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-4">Manajemen Pengguna</h5>
+                                            <div class="table-responsive">
+                                                <table class="table table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Nama</th>
+                                                            <th>Email</th>
+                                                            <th>Role</th>
+                                                            <th>Status</th>
+                                                            <th class="text-end">Aksi</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Admin User</td>
+                                                            <td>admin@Notify.com</td>
+                                                            <td><span class="badge bg-primary">Admin</span></td>
+                                                            <td><span class="badge bg-success">Aktif</span></td>
+                                                            <td class="text-end">
+                                                                <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Access Page -->
+                <div id="page-mobile" class="page-view">
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-mobile-alt fa-5x text-primary mb-3"></i>
+                            <h4 class="fw-bold">Akses Mobile CRM</h4>
+                            <p class="text-muted">Akses CRM Anda dari smartphone kapan saja, di mana saja</p>
+                        </div>
+                        
+                        <div class="row justify-content-center mb-5">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Download Mobile App</h5>
+                                        <div class="d-flex justify-content-center gap-3 my-4">
+                                            <button class="btn btn-dark btn-lg">
+                                                <i class="fab fa-apple me-2"></i> App Store
+                                            </button>
+                                            <button class="btn btn-dark btn-lg">
+                                                <i class="fab fa-google-play me-2"></i> Play Store
+                                            </button>
+                                        </div>
+                                        <p class="text-muted small">Atau scan QR code berikut:</p>
+                                        <div class="text-center">
+                                            <div style="width: 150px; height: 150px; background: #f0f0f0; display: inline-block; margin: 0 auto;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-sync fa-3x text-primary mb-3"></i>
+                                        <h6>Real-time Sync</h6>
+                                        <p class="small text-muted">Data tersinkronisasi real-time dengan desktop</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-bell fa-3x text-warning mb-3"></i>
+                                        <h6>Push Notifications</h6>
+                                        <p class="small text-muted">Dapatkan notifikasi penting langsung di ponsel</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-camera fa-3x text-success mb-3"></i>
+                                        <h6>Camera Integration</h6>
+                                        <p class="small text-muted">Scan dokumen dan foto langsung dari app</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050">
+        <div id="liveToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-msg">
+                    Action successful!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application JavaScript -->
+    <script>
+        // Global State Management
+        const CRMState = {
+            currentUser: {
+                id: 1,
+                name: 'Admin User',
+                email: 'admin@Notify.com',
+                role: 'admin'
+            },
+            contacts: [],
+            leads: [],
+            deals: [],
+            campaigns: [],
+            tickets: [],
+            notifications: [],
+            conversations: [],
+            selectedBlock: null,
+            emailBlocks: [],
+            salesChart: null,
+            revenueChart: null,
+            segmentationChart: null
+        };
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            initApplication();
+            loadDashboardData();
+            loadContacts();
+            loadLeads();
+            loadPipelineData();
+            loadTickets();
+            loadNotifications();
+            setupEventListeners();
+            setupCharts();
+        });
+
+        // Initialize Application
+        function initApplication() {
+            // Load demo data
+            loadDemoData();
+            
+            // Update UI elements
+            updateUserInfo();
+            updateStats();
+            
+            // Set default view
+            document.querySelector('.page-view.active').style.display = 'block';
+        }
+
+        // Load Demo Data
+        function loadDemoData() {
+            // Demo Contacts
+            CRMState.contacts = [
+                {
+                    id: 1,
+                    name: 'Rafi Fadhil',
+                    email: 'rafi@example.com',
+                    phone: '+628123456789',
+                    company: 'PT Maju Jaya',
+                    status: 'customer',
+                    segment: 'platinum',
+                    source: 'website',
+                    lastContact: '2024-01-15',
+                    transactionValue: 25000000,
+                    tags: ['VIP', 'Regular'],
+                    notes: 'Customer setia sejak 2022'
+                },
+                {
+                    id: 2,
+                    name: 'Sari Dewi',
+                    email: 'sari@example.com',
+                    phone: '+628987654321',
+                    company: 'CV Kreatif Media',
+                    status: 'lead',
+                    segment: 'gold',
+                    source: 'referral',
+                    lastContact: '2024-01-14',
+                    transactionValue: 15000000,
+                    tags: ['Prospect', 'Hot Lead'],
+                    notes: 'Minat pada produk premium'
+                },
+                {
+                    id: 3,
+                    name: 'Budi Santoso',
+                    email: 'budi@globaltech.com',
+                    phone: '+628112233445',
+                    company: 'PT Global Tech',
+                    status: 'customer',
+                    segment: 'platinum',
+                    source: 'campaign',
+                    lastContact: '2024-01-13',
+                    transactionValue: 45000000,
+                    tags: ['Enterprise', 'VIP'],
+                    notes: 'Contract renewal bulan depan'
+                },
+                {
+                    id: 4,
+                    name: 'Dewi Anggraeni',
+                    email: 'dewi@kreatifstudio.com',
+                    phone: '+628556677889',
+                    company: 'Kreatif Studio',
+                    status: 'prospect',
+                    segment: 'silver',
+                    source: 'social',
+                    lastContact: '2024-01-12',
+                    transactionValue: 8000000,
+                    tags: ['Follow-up', 'Nurturing'],
+                    notes: 'Butuh demo produk'
+                },
+                {
+                    id: 5,
+                    name: 'Ahmad Rizki',
+                    email: 'ahmad@rizkient.com',
+                    phone: '+628990011222',
+                    company: 'Rizki Enterprise',
+                    status: 'inactive',
+                    segment: 'bronze',
+                    source: 'website',
+                    lastContact: '2023-12-20',
+                    transactionValue: 5000000,
+                    tags: ['Churn Risk', 'Re-engagement'],
+                    notes: 'Tidak renew contract'
+                }
+            ];
+
+            // Demo Leads
+            CRMState.leads = [
+                {
+                    id: 1,
+                    name: 'PT Bintang Sejahtera',
+                    contact: 'Rudi Hartono',
+                    company: 'PT Bintang Sejahtera',
+                    value: 125000000,
+                    stage: 'proposal',
+                    owner: 'Ari Wibowo',
+                    created: '2024-01-10',
+                    estimatedClose: '2024-02-15',
+                    source: 'referral'
+                },
+                {
+                    id: 2,
+                    name: 'CV Mandiri Jaya',
+                    contact: 'Lisa Wijaya',
+                    company: 'CV Mandiri Jaya',
+                    value: 45000000,
+                    stage: 'qualified',
+                    owner: 'Siti Nurhaliza',
+                    created: '2024-01-12',
+                    estimatedClose: '2024-02-28',
+                    source: 'website'
+                },
+                {
+                    id: 3,
+                    name: 'PT Teknologi Maju',
+                    contact: 'Rina Melati',
+                    company: 'PT Teknologi Maju',
+                    value: 85000000,
+                    stage: 'negotiation',
+                    owner: 'Budi Santoso',
+                    created: '2024-01-05',
+                    estimatedClose: '2024-01-31',
+                    source: 'campaign'
+                }
+            ];
+
+            // Demo Deals
+            CRMState.deals = [
+                {
+                    id: 1,
+                    name: 'Enterprise Package',
+                    company: 'PT Bintang Sejahtera',
+                    stage: 'proposal',
+                    value: 125000000,
+                    probability: 70,
+                    salesRep: 'Ari Wibowo',
+                    created: '2024-01-10',
+                    expectedClose: '2024-02-15',
+                    notes: 'Negosiasi harga dan terms'
+                },
+                {
+                    id: 2,
+                    name: 'Premium Subscription',
+                    company: 'CV Mandiri Jaya',
+                    stage: 'qualified',
+                    value: 45000000,
+                    probability: 50,
+                    salesRep: 'Siti Nurhaliza',
+                    created: '2024-01-12',
+                    expectedClose: '2024-02-28',
+                    notes: 'Butuh approval dari direktur'
+                },
+                {
+                    id: 3,
+                    name: 'Annual Contract',
+                    company: 'PT Teknologi Maju',
+                    stage: 'negotiation',
+                    value: 85000000,
+                    probability: 80,
+                    salesRep: 'Budi Santoso',
+                    created: '2024-01-05',
+                    expectedClose: '2024-01-31',
+                    notes: 'Finalisasi kontrak'
+                }
+            ];
+
+            // Demo Campaigns
+            CRMState.campaigns = [
+                {
+                    id: 1,
+                    name: 'Welcome Series - New Users',
+                    type: 'onboarding',
+                    status: 'sent',
+                    audience: 'New Customers',
+                    sent: 150,
+                    total: 150,
+                    openRate: 68.5,
+                    clickRate: 24.2,
+                    sendDate: '2024-01-10',
+                    revenue: 125000000
+                },
+                {
+                    id: 2,
+                    name: 'Promo Q4 2024',
+                    type: 'promotional',
+                    status: 'sent',
+                    audience: 'All Customers',
+                    sent: 1248,
+                    total: 1248,
+                    openRate: 42.8,
+                    clickRate: 12.5,
+                    sendDate: '2023-12-01',
+                    revenue: 89000000
+                },
+                {
+                    id: 3,
+                    name: 'Product Update Announcement',
+                    type: 'announcement',
+                    status: 'scheduled',
+                    audience: 'Active Users',
+                    sent: 0,
+                    total: 850,
+                    openRate: 0,
+                    clickRate: 0,
+                    sendDate: '2024-01-20',
+                    revenue: 0
+                }
+            ];
+
+            // Demo Tickets
+            CRMState.tickets = [
+                {
+                    id: 'TKT-001',
+                    subject: 'Login Issue',
+                    customer: 'Rafi Fadhil',
+                    status: 'open',
+                    priority: 'high',
+                    agent: 'Support Team',
+                    created: '2024-01-15'
+                },
+                {
+                    id: 'TKT-002',
+                    subject: 'Billing Question',
+                    customer: 'Sari Dewi',
+                    status: 'resolved',
+                    priority: 'medium',
+                    agent: 'Billing Team',
+                    created: '2024-01-14'
+                },
+                {
+                    id: 'TKT-003',
+                    subject: 'Feature Request',
+                    customer: 'Budi Santoso',
+                    status: 'open',
+                    priority: 'low',
+                    agent: 'Product Team',
+                    created: '2024-01-13'
+                }
+            ];
+
+            // Demo Notifications
+            CRMState.notifications = [
+                {
+                    id: 1,
+                    type: 'lead',
+                    message: 'New lead assigned: Budi Santoso',
+                    time: '10 min ago',
+                    read: false
+                },
+                {
+                    id: 2,
+                    type: 'ticket',
+                    message: 'Ticket #TKT-001 requires attention',
+                    time: '1 hour ago',
+                    read: false
+                },
+                {
+                    id: 3,
+                    type: 'campaign',
+                    message: 'Campaign "Promo Q4" sent successfully',
+                    time: '2 hours ago',
+                    read: true
+                }
+            ];
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Search functionality
+            document.querySelector('.search-bar').addEventListener('input', function(e) {
+                searchContacts(e.target.value);
+            });
+
+            // Contact filters
+            document.getElementById('contact-search').addEventListener('input', function(e) {
+                filterContacts();
+            });
+
+            document.getElementById('contact-status-filter').addEventListener('change', filterContacts);
+            document.getElementById('contact-source-filter').addEventListener('change', filterContacts);
+
+            // Dashboard period filter
+            document.getElementById('dashboard-period').addEventListener('change', function(e) {
+                refreshDashboard();
+            });
+
+            // Select all contacts
+            document.getElementById('select-all-contacts').addEventListener('change', function(e) {
+                const checkboxes = document.querySelectorAll('.contact-checkbox');
+                checkboxes.forEach(cb => cb.checked = e.target.checked);
+            });
+
+            // Initialize Bootstrap tabs
+            var tabEl = document.querySelectorAll('button[data-bs-toggle="pill"]');
+            tabEl.forEach(function(tab) {
+                tab.addEventListener('shown.bs.tab', function (event) {
+                    // Handle tab change if needed
+                });
+            });
+        }
+
+        // Navigation
+        function navTo(pageId, element = null) {
+            // Hide all pages
+            document.querySelectorAll('.page-view').forEach(p => {
+                p.style.display = 'none';
+                p.classList.remove('active');
+            });
+            
+            // Show selected page
+            const page = document.getElementById('page-' + pageId);
+            if (page) {
+                page.style.display = 'block';
+                page.classList.add('active');
+                
+                // Special handling for specific pages
+                switch(pageId) {
+                    case 'dashboard':
+                        refreshDashboard();
+                        break;
+                    case 'contacts':
+                        loadContacts();
+                        break;
+                    case 'leads':
+                        loadLeads();
+                        break;
+                    case 'pipeline':
+                        loadPipelineData();
+                        break;
+                    case 'campaigns':
+                        loadCampaigns();
+                        break;
+                    case 'campaign-history':
+                        loadCampaignHistory();
+                        break;
+                    case 'reports':
+                        loadReport();
+                        break;
+                    case 'tickets':
+                        loadTickets();
+                        break;
+                    case 'omnichannel':
+                        loadOmnichannelData();
+                        break;
+                    case 'insights':
+                        refreshInsights();
+                        break;
+                }
+            }
+
+            // Update active navigation
+            if (element) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                element.classList.add('active');
+            }
+
+            // Close sidebar on mobile
+            if (window.innerWidth < 992) {
+                toggleSidebar();
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainWrapper = document.getElementById('main-wrapper');
+            sidebar.classList.toggle('show');
+            mainWrapper.classList.toggle('expanded');
+        }
+
+        // Dashboard Functions
+        function refreshDashboard() {
+            updateStats();
+            loadRecentActivities();
+            updateCampaignPerformance();
+            updateCharts();
+        }
+
+        function loadDashboardData() {
+            // Initialize dashboard data
+            refreshDashboard();
+        }
+
+        function updateStats() {
+            // Update stat numbers
+            document.getElementById('total-contacts').textContent = CRMState.contacts.length;
+            document.getElementById('active-leads').textContent = CRMState.contacts.filter(c => c.status === 'lead').length;
+            document.getElementById('open-tickets').textContent = CRMState.tickets.filter(t => t.status === 'open').length;
+        }
+
+        function loadRecentActivities() {
+            const container = document.getElementById('recent-activities');
+            const activities = [
+                {
+                    type: 'lead',
+                    title: 'New Lead Added',
+                    description: 'Budi Santoso added as new qualified lead',
+                    time: '10 minutes ago',
+                    icon: 'fas fa-user-plus text-primary'
+                },
+                {
+                    type: 'email',
+                    title: 'Campaign Sent',
+                    description: 'Promo Q4 campaign sent to 1,250 contacts',
+                    time: '1 hour ago',
+                    icon: 'fas fa-paper-plane text-success'
+                },
+                {
+                    type: 'ticket',
+                    title: 'Ticket Resolved',
+                    description: 'Ticket #TKT-001 marked as resolved',
+                    time: '2 hours ago',
+                    icon: 'fas fa-check-circle text-warning'
+                },
+                {
+                    type: 'meeting',
+                    title: 'Meeting Scheduled',
+                    description: 'Sales meeting with PT Global Tech scheduled',
+                    time: '3 hours ago',
+                    icon: 'fas fa-calendar-alt text-info'
+                }
+            ];
+
+            let html = '';
+            activities.forEach(activity => {
+                html += `
+                    <div class="timeline-item animate-slide-in">
+                        <div class="timeline-content">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="${activity.icon}" style="font-size: 1.2rem;"></div>
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold mb-1">${activity.title}</h6>
+                                    <p class="text-muted mb-0 small">${activity.description}</p>
+                                </div>
+                                <small class="text-muted">${activity.time}</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function updateCampaignPerformance() {
+            const container = document.getElementById('campaign-performance');
+            const campaigns = [
+                {
+                    name: 'Promo Q4',
+                    progress: 42.8,
+                    color: 'success'
+                },
+                {
+                    name: 'Newsletter Nov',
+                    progress: 65.2,
+                    color: 'primary'
+                },
+                {
+                    name: 'Welcome Series',
+                    progress: 78.5,
+                    color: 'warning'
+                },
+                {
+                    name: 'Product Launch',
+                    progress: 35.4,
+                    color: 'info'
+                }
+            ];
+
+            let html = '';
+            campaigns.forEach(campaign => {
+                html += `
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>${campaign.name}</span>
+                            <span class="fw-bold">${campaign.progress}%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-${campaign.color}" style="width: ${campaign.progress}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Contacts Management
+        function loadContacts() {
+            updateContactsTable();
+            updateContactsGrid();
+            document.getElementById('contact-count').textContent = CRMState.contacts.length;
+        }
+
+        function updateContactsTable() {
+            const tbody = document.getElementById('contacts-table-body');
+            let html = '';
+
+            CRMState.contacts.forEach(contact => {
+                const statusBadge = getStatusBadge(contact.status);
+                const segmentBadge = getSegmentBadge(contact.segment);
+                
+                html += `
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="form-check-input contact-checkbox" value="${contact.id}">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                     style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                    ${contact.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <div class="fw-medium">${contact.name}</div>
+                                    <small class="text-muted">${contact.tags?.join(', ') || ''}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${contact.email}</td>
+                        <td>${contact.phone}</td>
+                        <td>${contact.company}</td>
+                        <td>${segmentBadge}</td>
+                        <td>${statusBadge}</td>
+                        <td>${formatDate(contact.lastContact)}</td>
+                        <td class="fw-bold">Rp ${contact.transactionValue.toLocaleString()}</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary" onclick="editContact(${contact.id})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-outline-danger" onclick="deleteContact(${contact.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                <button class="btn btn-outline-info" onclick="viewContact(${contact.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function updateContactsGrid() {
+            const container = document.getElementById('contacts-grid');
+            let html = '';
+
+            CRMState.contacts.forEach(contact => {
+                const statusBadge = getStatusBadge(contact.status);
+                const segmentBadge = getSegmentBadge(contact.segment);
+                
+                html += `
+                    <div class="col-md-4 col-lg-3">
+                        <div class="card hover-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                         style="width: 48px; height: 48px; font-size: 1.2rem;">
+                                        ${contact.name.charAt(0)}
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="fw-bold mb-1">${contact.name}</h6>
+                                        <div class="small text-muted">${contact.company}</div>
+                                        ${statusBadge} ${segmentBadge}
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="small text-muted mb-1">Contact Info</div>
+                                    <div class="small">${contact.email}</div>
+                                    <div class="small">${contact.phone}</div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="small text-muted mb-1">Nilai Transaksi</div>
+                                    <div class="fw-bold">Rp ${contact.transactionValue.toLocaleString()}</div>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="editContact(${contact.id})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteContact(${contact.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info" onclick="viewContact(${contact.id})">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function filterContacts() {
+            const search = document.getElementById('contact-search').value.toLowerCase();
+            const status = document.getElementById('contact-status-filter').value;
+            const source = document.getElementById('contact-source-filter').value;
+
+            // Filter logic would be implemented here
+            // For demo, we'll just show all contacts
+            loadContacts();
+        }
+
+        function resetContactFilters() {
+            document.getElementById('contact-search').value = '';
+            document.getElementById('contact-status-filter').value = '';
+            document.getElementById('contact-source-filter').value = '';
+            loadContacts();
+        }
+
+        function setContactView(view) {
+            const tableView = document.getElementById('contacts-table-view');
+            const gridView = document.getElementById('contacts-grid-view');
+            const tableBtn = document.querySelector('button[onclick*="table"]');
+            const gridBtn = document.querySelector('button[onclick*="grid"]');
+
+            if (view === 'table') {
+                tableView.style.display = 'block';
+                gridView.style.display = 'none';
+                tableBtn.classList.add('active');
+                gridBtn.classList.remove('active');
+            } else {
+                tableView.style.display = 'none';
+                gridView.style.display = 'block';
+                tableBtn.classList.remove('active');
+                gridBtn.classList.add('active');
+            }
+        }
+
+        // Leads Management
+        function loadLeads() {
+            updateLeadsPipeline();
+            updateLeadsTable();
+        }
+
+        function updateLeadsPipeline() {
+            const pipeline = document.getElementById('leads-pipeline');
+            const stages = [
+                { id: 'new', title: 'New', color: 'bg-secondary' },
+                { id: 'contacted', title: 'Contacted', color: 'bg-info' },
+                { id: 'qualified', title: 'Qualified', color: 'bg-primary' },
+                { id: 'proposal', title: 'Proposal', color: 'bg-warning' },
+                { id: 'negotiation', title: 'Negotiation', color: 'bg-purple' },
+                { id: 'closed', title: 'Closed Won', color: 'bg-success' }
+            ];
+
+            let html = '';
+            stages.forEach(stage => {
+                const stageLeads = CRMState.leads.filter(l => l.stage === stage.id);
+                
+                html += `
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <div>
+                                <h6 class="fw-bold mb-0">${stage.title}</h6>
+                                <small class="text-muted">${stageLeads.length} leads</small>
+                            </div>
+                            <span class="badge ${stage.color}">${stageLeads.length}</span>
+                        </div>
+                        ${stageLeads.map(lead => `
+                            <div class="kanban-card" draggable="true" data-lead-id="${lead.id}" ondragstart="dragLead(event)">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="fw-bold mb-0">${lead.name}</h6>
+                                    <small class="text-muted">Rp ${(lead.value/1000000).toFixed(1)}jt</small>
+                                </div>
+                                <p class="small text-muted mb-2">${lead.company}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">${formatDate(lead.created)}</small>
+                                    <button class="btn btn-sm btn-light" onclick="viewLead(${lead.id})">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            });
+
+            pipeline.innerHTML = html;
+        }
+
+        function updateLeadsTable() {
+            const tbody = document.getElementById('leads-table');
+            let html = '';
+
+            CRMState.leads.forEach(lead => {
+                const stageBadge = getStageBadge(lead.stage);
+                
+                html += `
+                    <tr>
+                        <td class="fw-medium">${lead.name}</td>
+                        <td>${lead.company}</td>
+                        <td>Rp ${lead.value.toLocaleString()}</td>
+                        <td>${stageBadge}</td>
+                        <td>${lead.owner}</td>
+                        <td>${formatDate(lead.created)}</td>
+                        <td>${formatDate(lead.estimatedClose)}</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewLead(${lead.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // Pipeline Management
+        function loadPipelineData() {
+            updatePipelineStats();
+            updatePipelineStages();
+            updatePipelineTable();
+        }
+
+        function updatePipelineStats() {
+            const totalDeals = CRMState.deals.length;
+            const pipelineValue = CRMState.deals.reduce((sum, deal) => sum + deal.value, 0);
+            const wonDeals = CRMState.deals.filter(deal => deal.stage === 'closed_won').length;
+            const conversionRate = totalDeals > 0 ? Math.round((wonDeals / totalDeals) * 100) : 0;
+
+            document.getElementById('total-deals').textContent = totalDeals;
+            document.getElementById('pipeline-value').textContent = `Rp ${(pipelineValue / 1000000).toFixed(1)}jt`;
+            document.getElementById('won-deals').textContent = wonDeals;
+            document.getElementById('conversion-rate').textContent = `${conversionRate}%`;
+        }
+
+        function updatePipelineStages() {
+            const pipeline = document.getElementById('pipeline-stages');
+            const stages = [
+                { id: 'new', title: 'New Leads', color: 'bg-secondary', deals: CRMState.deals.filter(d => d.stage === 'new') },
+                { id: 'qualified', title: 'Qualified', color: 'bg-info', deals: CRMState.deals.filter(d => d.stage === 'qualified') },
+                { id: 'proposal', title: 'Proposal', color: 'bg-primary', deals: CRMState.deals.filter(d => d.stage === 'proposal') },
+                { id: 'negotiation', title: 'Negotiation', color: 'bg-warning', deals: CRMState.deals.filter(d => d.stage === 'negotiation') },
+                { id: 'closed_won', title: 'Closed Won', color: 'bg-success', deals: CRMState.deals.filter(d => d.stage === 'closed_won') }
+            ];
+
+            let html = '';
+            stages.forEach(stage => {
+                const stageValue = stage.deals.reduce((sum, deal) => sum + deal.value, 0);
+                
+                html += `
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <div>
+                                <h6 class="fw-bold mb-0">${stage.title}</h6>
+                                <small class="text-muted">${stage.deals.length} deals • Rp ${(stageValue / 1000000).toFixed(1)}jt</small>
+                            </div>
+                            <span class="badge ${stage.color}">${stage.deals.length}</span>
+                        </div>
+                        ${stage.deals.map(deal => `
+                            <div class="kanban-card" draggable="true" data-deal-id="${deal.id}" ondragstart="dragDeal(event)">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="fw-bold mb-0">${deal.name}</h6>
+                                    <small class="text-muted">Rp ${(deal.value/1000000).toFixed(1)}jt</small>
+                                </div>
+                                <p class="small text-muted mb-2">${deal.company}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-light text-dark">${deal.probability}%</span>
+                                    <button class="btn btn-sm btn-light" onclick="viewDeal(${deal.id})">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            });
+
+            pipeline.innerHTML = html;
+        }
+
+        function updatePipelineTable() {
+            const tbody = document.getElementById('pipeline-table');
+            let html = '';
+
+            CRMState.deals.forEach(deal => {
+                const stageBadge = getDealStageBadge(deal.stage);
+                const probabilityBadge = getProbabilityBadge(deal.probability);
+                
+                html += `
+                    <tr>
+                        <td class="fw-medium">${deal.name}</td>
+                        <td>${deal.company}</td>
+                        <td>${stageBadge}</td>
+                        <td class="fw-bold">Rp ${deal.value.toLocaleString()}</td>
+                        <td>${probabilityBadge}</td>
+                        <td>${deal.salesRep}</td>
+                        <td>${formatDate(deal.created)}</td>
+                        <td>${formatDate(deal.expectedClose)}</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewDeal(${deal.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // Campaign Management
+        function loadCampaigns() {
+            updateCampaignStats();
+            updateActiveCampaigns();
+            updateCampaignTemplates();
+        }
+
+        function updateCampaignStats() {
+            const totalCampaigns = CRMState.campaigns.length;
+            const totalSent = CRMState.campaigns.reduce((sum, campaign) => sum + campaign.sent, 0);
+            const avgOpenRate = CRMState.campaigns.reduce((sum, campaign) => sum + campaign.openRate, 0) / totalCampaigns;
+            const avgClickRate = CRMState.campaigns.reduce((sum, campaign) => sum + campaign.clickRate, 0) / totalCampaigns;
+
+            document.getElementById('total-campaigns').textContent = totalCampaigns;
+            document.getElementById('campaign-sent').textContent = totalSent.toLocaleString();
+            document.getElementById('open-rate').textContent = avgOpenRate.toFixed(1) + '%';
+            document.getElementById('click-rate').textContent = avgClickRate.toFixed(1) + '%';
+        }
+
+        function updateActiveCampaigns() {
+            const container = document.getElementById('active-campaigns');
+            const activeCampaigns = CRMState.campaigns.filter(c => c.status === 'sent' || c.status === 'scheduled');
+            
+            let html = '';
+            activeCampaigns.forEach(campaign => {
+                html += `
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="fw-bold mb-0">${campaign.name}</h6>
+                                    <span class="badge ${campaign.status === 'sent' ? 'bg-success' : 'bg-warning'}">
+                                        ${campaign.status === 'sent' ? 'Sent' : 'Scheduled'}
+                                    </span>
+                                </div>
+                                <p class="small text-muted mb-3">${campaign.audience} • ${formatDate(campaign.sendDate)}</p>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="fw-bold">${campaign.openRate}%</div>
+                                        <small class="text-muted">Open Rate</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="fw-bold">${campaign.clickRate}%</div>
+                                        <small class="text-muted">Click Rate</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="fw-bold">${campaign.sent}</div>
+                                        <small class="text-muted">Sent</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Campaign History
+        function loadCampaignHistory() {
+            updateCampaignHistoryTable();
+        }
+
+        function updateCampaignHistoryTable() {
+            const tbody = document.getElementById('campaign-history-table');
+            let html = '';
+
+            CRMState.campaigns.forEach(campaign => {
+                const statusBadge = getCampaignStatusBadge(campaign.status);
+                
+                html += `
+                    <tr>
+                        <td class="fw-medium">${campaign.name}</td>
+                        <td><span class="badge bg-light text-dark">${campaign.type}</span></td>
+                        <td>${statusBadge}</td>
+                        <td>${campaign.audience}</td>
+                        <td>${campaign.sent}/${campaign.total}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="progress flex-grow-1" style="height: 6px;">
+                                    <div class="progress-bar ${campaign.openRate > 50 ? 'bg-success' : 'bg-warning'}" style="width: ${campaign.openRate}%"></div>
+                                </div>
+                                <span class="ms-2 small">${campaign.openRate}%</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="progress flex-grow-1" style="height: 6px;">
+                                    <div class="progress-bar ${campaign.clickRate > 15 ? 'bg-success' : 'bg-warning'}" style="width: ${campaign.clickRate}%"></div>
+                                </div>
+                                <span class="ms-2 small">${campaign.clickRate}%</span>
+                            </div>
+                        </td>
+                        <td>${formatDate(campaign.sendDate)}</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary" onclick="viewCampaign(${campaign.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-outline-success" onclick="duplicateCampaign(${campaign.id})">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // Omnichannel Functions
+        function loadOmnichannelData() {
+            updateActiveConversations();
+            updateChatMessages();
+        }
+
+        function updateActiveConversations() {
+            const container = document.getElementById('active-conversations');
+            const conversations = [
+                {
+                    id: 1,
+                    customer: 'Rafi Fadhil',
+                    channel: 'whatsapp',
+                    lastMessage: 'Terima kasih untuk bantuannya',
+                    time: '2 min ago',
+                    unread: 3
+                },
+                {
+                    id: 2,
+                    customer: 'Sari Dewi',
+                    channel: 'messenger',
+                    lastMessage: 'Bisa minta info harga?',
+                    time: '15 min ago',
+                    unread: 1
+                },
+                {
+                    id: 3,
+                    customer: 'Budi Santoso',
+                    channel: 'email',
+                    lastMessage: 'Saya butuh bantuan teknis',
+                    time: '1 hour ago',
+                    unread: 0
+                }
+            ];
+
+            let html = '';
+            conversations.forEach(conv => {
+                const channelIcon = getChannelIcon(conv.channel);
+                const unreadBadge = conv.unread > 0 ? `<span class="badge bg-danger rounded-pill">${conv.unread}</span>` : '';
+                
+                html += `
+                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" onclick="selectConversation(${conv.id})">
+                        <div>
+                            <div class="fw-bold">${conv.customer}</div>
+                            <small class="text-muted">${conv.lastMessage}</small>
+                        </div>
+                        <div class="text-end">
+                            <div class="small text-muted">${conv.time}</div>
+                            ${unreadBadge}
+                        </div>
+                    </a>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function updateChatMessages() {
+            const container = document.getElementById('chat-messages');
+            const messages = [
+                {
+                    id: 1,
+                    sender: 'customer',
+                    text: 'Halo, saya ingin bertanya tentang produk Anda',
+                    time: '10:00'
+                },
+                {
+                    id: 2,
+                    sender: 'agent',
+                    text: 'Selamat pagi, ada yang bisa saya bantu?',
+                    time: '10:01'
+                },
+                {
+                    id: 3,
+                    sender: 'customer',
+                    text: 'Saya tertarik dengan paket Enterprise, bisa minta detailnya?',
+                    time: '10:02'
+                }
+            ];
+
+            let html = '';
+            messages.forEach(msg => {
+                const alignClass = msg.sender === 'agent' ? 'text-end' : 'text-start';
+                const bgClass = msg.sender === 'agent' ? 'bg-primary text-white' : 'bg-light';
+                
+                html += `
+                    <div class="${alignClass} mb-2">
+                        <div class="d-inline-block p-2 rounded ${bgClass}" style="max-width: 70%;">
+                            ${msg.text}
+                            <div class="small text-muted mt-1">${msg.time}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Reports & Analytics
+        function loadReport() {
+            updateAnalyticsTable();
+            updateReportCharts();
+        }
+
+        function updateAnalyticsTable() {
+            const tbody = document.getElementById('analytics-table');
+            const metrics = [
+                { name: 'Revenue', current: 'Rp 142.5jt', previous: 'Rp 120.3jt', change: '+18.2%', trend: 'up', target: 'Rp 150jt', status: 'on-track' },
+                { name: 'Leads Generated', current: '248', previous: '215', change: '+15.3%', trend: 'up', target: '300', status: 'on-track' },
+                { name: 'Conversion Rate', current: '12.5%', previous: '11.8%', change: '+5.9%', trend: 'up', target: '15%', status: 'near-target' },
+                { name: 'Customer Satisfaction', current: '4.8/5', previous: '4.7/5', change: '+2.1%', trend: 'up', target: '4.9/5', status: 'on-track' },
+                { name: 'Avg Response Time', current: '2.4h', previous: '2.8h', change: '-14.3%', trend: 'down', target: '2h', status: 'improving' }
+            ];
+
+            let html = '';
+            metrics.forEach(metric => {
+                const trendIcon = metric.trend === 'up' ? 'fas fa-arrow-up text-success' : 'fas fa-arrow-down text-danger';
+                const statusClass = metric.status === 'on-track' ? 'badge bg-success' : 
+                                  metric.status === 'near-target' ? 'badge bg-warning' : 'badge bg-danger';
+                
+                html += `
+                    <tr>
+                        <td class="fw-medium">${metric.name}</td>
+                        <td>${metric.current}</td>
+                        <td>${metric.previous}</td>
+                        <td>
+                            <i class="${trendIcon} me-1"></i>
+                            ${metric.change}
+                        </td>
+                        <td>
+                            <div class="progress" style="height: 6px; width: 100px;">
+                                <div class="progress-bar ${metric.trend === 'up' ? 'bg-success' : 'bg-danger'}" 
+                                     style="width: ${Math.abs(parseFloat(metric.change)) * 5}%"></div>
+                            </div>
+                        </td>
+                        <td>${metric.target}</td>
+                        <td><span class="${statusClass}">${metric.status}</span></td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // Tickets Management
+        function loadTickets() {
+            updateTicketsTable();
+            updateTicketStats();
+        }
+
+        function updateTicketsTable() {
+            const tbody = document.getElementById('tickets-table');
+            let html = '';
+
+            CRMState.tickets.forEach(ticket => {
+                const priorityBadge = getPriorityBadge(ticket.priority);
+                const statusBadge = getTicketStatusBadge(ticket.status);
+                
+                html += `
+                    <tr>
+                        <td class="fw-medium">${ticket.id}</td>
+                        <td>${ticket.subject}</td>
+                        <td>${ticket.customer}</td>
+                        <td>${statusBadge}</td>
+                        <td>${priorityBadge}</td>
+                        <td>${ticket.agent}</td>
+                        <td>${formatDate(ticket.created)}</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewTicket('${ticket.id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function updateTicketStats() {
+            const total = CRMState.tickets.length;
+            const open = CRMState.tickets.filter(t => t.status === 'open').length;
+            const resolved = CRMState.tickets.filter(t => t.status === 'resolved').length;
+            const overdue = CRMState.tickets.filter(t => t.priority === 'high' && t.status === 'open').length;
+
+            document.getElementById('total-tickets').textContent = total;
+            document.getElementById('open-tickets-count').textContent = open;
+            document.getElementById('resolved-tickets').textContent = resolved;
+            document.getElementById('overdue-tickets').textContent = overdue;
+        }
+
+        // Notifications
+        function loadNotifications() {
+            const container = document.getElementById('notification-list');
+            const count = CRMState.notifications.filter(n => !n.read).length;
+            
+            document.getElementById('notification-count').textContent = count;
+            
+            let html = '';
+            CRMState.notifications.forEach(notification => {
+                const icon = getNotificationIcon(notification.type);
+                const readClass = notification.read ? '' : 'fw-bold';
+                
+                html += `
+                    <div class="mb-3 p-2 border-bottom">
+                        <div class="d-flex gap-3">
+                            <div class="${icon} text-primary" style="font-size: 1.2rem;"></div>
+                            <div class="flex-grow-1">
+                                <div class="${readClass}">${notification.message}</div>
+                                <small class="text-muted">${notification.time}</small>
+                            </div>
+                            ${!notification.read ? '<span class="badge bg-danger rounded-circle" style="width: 8px; height: 8px;"></span>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function toggleNotifications() {
+            const center = document.getElementById('notification-center');
+            center.classList.toggle('show');
+            
+            // Mark as read when opening
+            if (center.classList.contains('show')) {
+                CRMState.notifications.forEach(n => n.read = true);
+                loadNotifications();
+            }
+        }
+
+        // Charts
+        function setupCharts() {
+            // Sales Pipeline Chart
+            const salesCtx = document.getElementById('salesChart');
+            if (salesCtx) {
+                CRMState.salesChart = new Chart(salesCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                        datasets: [
+                            {
+                                label: 'Leads Generated',
+                                data: [45, 52, 48, 55],
+                                borderColor: '#4F46E5',
+                                backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            },
+                            {
+                                label: 'Leads Converted',
+                                data: [12, 18, 15, 22],
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            },
+                            {
+                                label: 'Deals Closed',
+                                data: [8, 12, 10, 15],
+                                borderColor: '#f59e0b',
+                                backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Lead Source Chart
+            const leadSourceCtx = document.getElementById('leadSourceChart');
+            if (leadSourceCtx) {
+                new Chart(leadSourceCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Website', 'Referral', 'Social Media', 'Campaign', 'Direct'],
+                        datasets: [{
+                            data: [42, 28, 15, 10, 5],
+                            backgroundColor: [
+                                '#4F46E5',
+                                '#10b981',
+                                '#f59e0b',
+                                '#ef4444',
+                                '#64748b'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Customer Segmentation Chart
+            const segmentationCtx = document.getElementById('segmentationChart');
+            if (segmentationCtx) {
+                CRMState.segmentationChart = new Chart(segmentationCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Platinum', 'Gold', 'Silver', 'Bronze'],
+                        datasets: [{
+                            data: [15, 25, 35, 25],
+                            backgroundColor: [
+                                '#4F46E5',
+                                '#10b981',
+                                '#f59e0b',
+                                '#64748b'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'right'
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function updatePipelineChart(timeRange) {
+            let data;
+            
+            switch(timeRange) {
+                case '30days':
+                    data = {
+                        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                        leads: [45, 52, 48, 55],
+                        converted: [12, 18, 15, 22],
+                        closed: [8, 12, 10, 15]
+                    };
+                    break;
+                case '90days':
+                    data = {
+                        labels: ['Month 1', 'Month 2', 'Month 3'],
+                        leads: [150, 165, 180],
+                        converted: [45, 52, 58],
+                        closed: [30, 38, 42]
+                    };
+                    break;
+                case '1year':
+                    data = {
+                        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                        leads: [480, 520, 560, 620],
+                        converted: [165, 185, 205, 240],
+                        closed: [120, 145, 165, 195]
+                    };
+                    break;
+            }
+
+            CRMState.salesChart.data.labels = data.labels;
+            CRMState.salesChart.data.datasets[0].data = data.leads;
+            CRMState.salesChart.data.datasets[1].data = data.converted;
+            CRMState.salesChart.data.datasets[2].data = data.closed;
+            CRMState.salesChart.update();
+        }
+
+        function updateReportCharts() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart');
+            if (revenueCtx) {
+                if (CRMState.revenueChart) {
+                    CRMState.revenueChart.destroy();
+                }
+                
+                CRMState.revenueChart = new Chart(revenueCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Revenue',
+                            data: [120, 135, 145, 155, 165, 180],
+                            backgroundColor: '#4F46E5'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'Rp ' + value + 'jt';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Utility Functions
+        function getStatusBadge(status) {
+            const badges = {
+                'customer': '<span class="badge bg-success">Customer</span>',
+                'lead': '<span class="badge bg-warning">Lead</span>',
+                'prospect': '<span class="badge bg-primary">Prospek</span>',
+                'inactive': '<span class="badge bg-secondary">Tidak Aktif</span>'
+            };
+            return badges[status] || '<span class="badge bg-secondary">Unknown</span>';
+        }
+
+        function getSegmentBadge(segment) {
+            const badges = {
+                'platinum': '<span class="badge bg-primary">Platinum</span>',
+                'gold': '<span class="badge bg-warning">Gold</span>',
+                'silver': '<span class="badge bg-secondary">Silver</span>',
+                'bronze': '<span class="badge bg-dark">Bronze</span>'
+            };
+            return badges[segment] || '<span class="badge bg-light text-dark">Unsegmented</span>';
+        }
+
+        function getStageBadge(stage) {
+            const badges = {
+                'new': '<span class="badge bg-secondary">New</span>',
+                'contacted': '<span class="badge bg-info">Contacted</span>',
+                'qualified': '<span class="badge bg-primary">Qualified</span>',
+                'proposal': '<span class="badge bg-warning">Proposal</span>',
+                'negotiation': '<span class="badge bg-purple">Negotiation</span>',
+                'closed': '<span class="badge bg-success">Closed</span>'
+            };
+            return badges[stage] || '<span class="badge bg-secondary">Unknown</span>';
+        }
+
+        function getDealStageBadge(stage) {
+            const badges = {
+                'new': '<span class="badge bg-secondary">New</span>',
+                'qualified': '<span class="badge bg-info">Qualified</span>',
+                'proposal': '<span class="badge bg-primary">Proposal</span>',
+                'negotiation': '<span class="badge bg-warning">Negotiation</span>',
+                'closed_won': '<span class="badge bg-success">Closed Won</span>'
+            };
+            return badges[stage] || '<span class="badge bg-secondary">Unknown</span>';
+        }
+
+        function getProbabilityBadge(probability) {
+            if (probability >= 80) {
+                return `<span class="badge bg-success">${probability}%</span>`;
+            } else if (probability >= 50) {
+                return `<span class="badge bg-warning">${probability}%</span>`;
+            } else {
+                return `<span class="badge bg-secondary">${probability}%</span>`;
+            }
+        }
+
+        function getPriorityBadge(priority) {
+            const badges = {
+                'high': '<span class="badge bg-danger">High</span>',
+                'medium': '<span class="badge bg-warning">Medium</span>',
+                'low': '<span class="badge bg-success">Low</span>'
+            };
+            return badges[priority] || '<span class="badge bg-secondary">Normal</span>';
+        }
+
+        function getTicketStatusBadge(status) {
+            const badges = {
+                'open': '<span class="badge bg-warning">Open</span>',
+                'in-progress': '<span class="badge bg-info">In Progress</span>',
+                'resolved': '<span class="badge bg-success">Resolved</span>',
+                'closed': '<span class="badge bg-secondary">Closed</span>'
+            };
+            return badges[status] || '<span class="badge bg-secondary">Unknown</span>';
+        }
+
+        function getCampaignStatusBadge(status) {
+            const badges = {
+                'sent': '<span class="badge bg-success">Sent</span>',
+                'scheduled': '<span class="badge bg-warning">Scheduled</span>',
+                'draft': '<span class="badge bg-secondary">Draft</span>',
+                'failed': '<span class="badge bg-danger">Failed</span>'
+            };
+            return badges[status] || '<span class="badge bg-light text-dark">Unknown</span>';
+        }
+
+        function getChannelIcon(channel) {
+            const icons = {
+                'whatsapp': 'fab fa-whatsapp text-success',
+                'messenger': 'fab fa-facebook-messenger text-primary',
+                'sms': 'fas fa-sms text-info',
+                'email': 'fas fa-envelope text-danger',
+                'livechat': 'fas fa-comment-alt text-warning'
+            };
+            return icons[channel] || 'fas fa-comments';
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'lead': 'fas fa-user-plus',
+                'ticket': 'fas fa-ticket-alt',
+                'campaign': 'fas fa-paper-plane',
+                'meeting': 'fas fa-calendar-alt',
+                'system': 'fas fa-cog'
+            };
+            return icons[type] || 'fas fa-bell';
+        }
+
+        function formatDate(dateString) {
+            if (!dateString || dateString === 'TBD') return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        function updateUserInfo() {
+            // Update user info in sidebar if needed
+        }
+
+        function quickAction(action) {
+            switch(action) {
+                case 'add-contact':
+                    showAddContactModal();
+                    break;
+                case 'create-ticket':
+                    showCreateTicketModal();
+                    break;
+                case 'create-campaign':
+                    navTo('builder');
+                    break;
+            }
+        }
+
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                alert('Anda telah logout. Redirect ke halaman login...');
+                // In production, redirect to login page
+                // window.location.href = '/login';
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toastEl = document.getElementById('liveToast');
+            const toastBody = document.getElementById('toast-msg');
+            
+            toastBody.textContent = message;
+            
+            if (type === 'error') {
+                toastEl.classList.remove('bg-success');
+                toastEl.classList.add('bg-danger');
+            } else {
+                toastEl.classList.remove('bg-danger');
+                toastEl.classList.add('bg-success');
+            }
+
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        // Modal Functions
+        function showAddContactModal() {
+            alert('Form tambah kontak akan tersedia di versi selanjutnya.');
+        }
+
+        function editContact(id) {
+            const contact = CRMState.contacts.find(c => c.id === id);
+            if (contact) {
+                alert(`Edit kontak: ${contact.name}\n\nFitur edit lengkap akan tersedia di versi selanjutnya.`);
+            }
+        }
+
+        function deleteContact(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus kontak ini?')) {
+                CRMState.contacts = CRMState.contacts.filter(c => c.id !== id);
+                loadContacts();
+                showToast('Kontak berhasil dihapus');
+            }
+        }
+
+        function viewContact(id) {
+            const contact = CRMState.contacts.find(c => c.id === id);
+            if (contact) {
+                showToast(`Melihat kontak: ${contact.name}`);
+            }
+        }
+
+        function importContacts() {
+            alert('Fitur import kontak dari CSV/Excel akan tersedia di versi selanjutnya.');
+        }
+
+        function exportContacts() {
+            alert('Fitur export kontak ke CSV akan tersedia di versi selanjutnya.');
+        }
+
+        function showAddLeadModal() {
+            alert('Form tambah prospek akan tersedia di versi selanjutnya.');
+        }
+
+        function showAddDealModal() {
+            alert('Form tambah deal baru akan tersedia di versi selanjutnya.');
+        }
+
+        function viewLead(id) {
+            const lead = CRMState.leads.find(l => l.id === id);
+            if (lead) {
+                alert(`View lead: ${lead.name}\nCompany: ${lead.company}\nValue: Rp ${lead.value.toLocaleString()}`);
+            }
+        }
+
+        function viewDeal(id) {
+            const deal = CRMState.deals.find(d => d.id === id);
+            if (deal) {
+                alert(`View deal: ${deal.name}\nCompany: ${deal.company}\nValue: Rp ${deal.value.toLocaleString()}\nStage: ${deal.stage}`);
+            }
+        }
+
+        function dragLead(e) {
+            e.dataTransfer.setData('text/plain', e.target.dataset.leadId);
+        }
+
+        function dragDeal(e) {
+            e.dataTransfer.setData('text/plain', e.target.dataset.dealId);
+        }
+
+        function exportPipeline() {
+            alert('Export pipeline data akan tersedia di versi selanjutnya.');
+        }
+
+        function exportLeads() {
+            alert('Export leads data akan tersedia di versi selanjutnya.');
+        }
+
+        function filterCampaigns(filter) {
+            alert(`Filter campaigns by: ${filter}`);
+        }
+
+        function viewCampaign(id) {
+            const campaign = CRMState.campaigns.find(c => c.id === id);
+            if (campaign) {
+                alert(`View campaign: ${campaign.name}\nType: ${campaign.type}\nStatus: ${campaign.status}\nOpen Rate: ${campaign.openRate}%`);
+            }
+        }
+
+        function duplicateCampaign(id) {
+            const campaign = CRMState.campaigns.find(c => c.id === id);
+            if (campaign) {
+                const newCampaign = {
+                    ...campaign,
+                    id: Date.now(),
+                    name: `${campaign.name} (Copy)`,
+                    status: 'draft',
+                    sent: 0
+                };
+                CRMState.campaigns.push(newCampaign);
+                loadCampaignHistory();
+                showToast('Campaign berhasil diduplikasi');
+            }
+        }
+
+        function showNewConversationModal() {
+            alert('Form percakapan baru akan tersedia di versi selanjutnya.');
+        }
+
+        function selectConversation(id) {
+            showToast(`Memilih percakapan #${id}`);
+        }
+
+        function showCreateTicketModal() {
+            alert('Form buat ticket akan tersedia di versi selanjutnya.');
+        }
+
+        function filterTickets(filter) {
+            // Filter logic would be implemented here
+            loadTickets();
+        }
+
+        function viewTicket(id) {
+            const ticket = CRMState.tickets.find(t => t.id === id);
+            if (ticket) {
+                alert(`View ticket: ${ticket.id}\nSubject: ${ticket.subject}\nCustomer: ${ticket.customer}`);
+            }
+        }
+
+        function generateReport() {
+            alert('Laporan sedang diproses...');
+        }
+
+        function scheduleReport() {
+            alert('Jadwalkan laporan akan tersedia di versi selanjutnya.');
+        }
+
+        function refreshInsights() {
+            showToast('Insights telah diperbarui');
+        }
+
+        function searchContacts(query) {
+            // Search logic would be implemented here
+            console.log('Searching for:', query);
+        }
+
+        // Email Builder Functions
+        function allowDrop(e) { e.preventDefault(); }
+        
+        function drop(e) {
+            e.preventDefault();
+            const type = e.dataTransfer.getData('type');
+            createBlock(type);
+        }
+
+        function createBlock(type, content = null, styles = null) {
+            const canvas = document.getElementById('email-canvas');
+            const emptyState = canvas.querySelector('.empty-state');
+            if(emptyState) emptyState.remove();
+
+            const block = document.createElement('div');
+            block.className = 'canvas-block';
+            block.dataset.type = type;
+            block.style.padding = '15px';
+
+            let innerHTML = '';
+            
+            if (content) {
+                innerHTML = content;
+                if(styles) block.style.cssText = styles;
+            } else {
+                switch(type) {
+                    case 'header':
+                        innerHTML = '<h2 style="margin:0; font-weight:700;">Header Title</h2>';
+                        break;
+                    case 'paragraph':
+                        innerHTML = '<p style="margin:0; line-height:1.5;">Tulis konten email Anda di sini.</p>';
+                        break;
+                    case 'button':
+                        innerHTML = '<div style="text-align:center"><a href="#" style="background:#4F46E5; color:white; padding:10px 20px; text-decoration:none; border-radius:5px; display:inline-block;">Call to Action</a></div>';
+                        break;
+                    case 'divider':
+                        innerHTML = '<hr style="border:0; border-top:1px solid #ccc;">';
+                        break;
+                    case 'image':
+                        innerHTML = '<div style="background:#f3f4f6; height:150px; display:flex; align-items:center; justify-content:center; color:#9ca3af;">Image Placeholder</div>';
+                        break;
+                }
+            }
+
+            block.innerHTML = innerHTML;
+            
+            block.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectBlock(block);
+            });
+
+            canvas.appendChild(block);
+            selectBlock(block);
+        }
+
+        function selectBlock(block) {
+            if(CRMState.selectedBlock) CRMState.selectedBlock.classList.remove('selected');
+            CRMState.selectedBlock = block;
+            block.classList.add('selected');
+            renderProperties(block);
+        }
+
+        function deselectBlock(e) {
+            if(e.target.id === 'email-canvas' || e.target.classList.contains('canvas-area')) {
+                if(CRMState.selectedBlock) CRMState.selectedBlock.classList.remove('selected');
+                CRMState.selectedBlock = null;
+                document.getElementById('properties-panel').innerHTML = '<div class="text-center text-muted mt-5"><i class="fas fa-mouse-pointer mb-2"></i><p class="small">Klik blok di canvas untuk melihat pengaturan.</p></div>';
+            }
+        }
+
+        function renderProperties(block) {
+            const panel = document.getElementById('properties-panel');
+            const type = block.dataset.type;
+            
+            let html = `
+                <h6 class="fw-bold mb-3">Properties</h6>
+                <div class="mb-3">
+                    <label class="form-label small">Type</label>
+                    <div class="form-control bg-light">${type}</div>
+                </div>
+            `;
+
+            switch(type) {
+                case 'header':
+                    html += `
+                        <div class="mb-3">
+                            <label class="form-label small">Text</label>
+                            <input type="text" class="form-control" value="Header Title" onchange="updateBlockText(this.value)">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small">Size</label>
+                            <select class="form-select" onchange="updateHeaderSize(this.value)">
+                                <option value="h1">H1 - Large</option>
+                                <option value="h2" selected>H2 - Medium</option>
+                                <option value="h3">H3 - Small</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+                case 'paragraph':
+                    html += `
+                        <div class="mb-3">
+                            <label class="form-label small">Text</label>
+                            <textarea class="form-control" rows="3" onchange="updateBlockText(this.value)">Tulis konten email Anda di sini.</textarea>
+                        </div>
+                    `;
+                    break;
+                case 'button':
+                    html += `
+                        <div class="mb-3">
+                            <label class="form-label small">Button Text</label>
+                            <input type="text" class="form-control" value="Call to Action" onchange="updateButtonText(this.value)">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small">Button Color</label>
+                            <input type="color" class="form-control" value="#4F46E5" onchange="updateButtonColor(this.value)">
+                        </div>
+                    `;
+                    break;
+            }
+
+            panel.innerHTML = html;
+        }
+
+        function updateBlockText(text) {
+            if(CRMState.selectedBlock) {
+                CRMState.selectedBlock.querySelector('h2, p').textContent = text;
+            }
+        }
+
+        function updateHeaderSize(size) {
+            if(CRMState.selectedBlock) {
+                const header = CRMState.selectedBlock.querySelector('h2');
+                if(header) {
+                    header.tagName = size.toUpperCase();
+                }
+            }
+        }
+
+        function updateButtonText(text) {
+            if(CRMState.selectedBlock) {
+                const button = CRMState.selectedBlock.querySelector('a');
+                if(button) {
+                    button.textContent = text;
+                }
+            }
+        }
+
+        function updateButtonColor(color) {
+            if(CRMState.selectedBlock) {
+                const button = CRMState.selectedBlock.querySelector('a');
+                if(button) {
+                    button.style.backgroundColor = color;
+                }
+            }
+        }
+
+        function clearCanvas() {
+            if(confirm('Hapus semua desain?')) {
+                document.getElementById('email-canvas').innerHTML = '<div class="text-center p-5 text-muted empty-state"><i class="fas fa-arrow-left fa-2x mb-3"></i><p>Drag & Drop elemen ke sini untuk memulai desain.</p></div>';
+            }
+        }
+
+        function saveCampaign() {
+            const canvas = document.getElementById('email-canvas');
+            const blocks = canvas.querySelectorAll('.canvas-block');
+            
+            if(blocks.length === 0) {
+                showToast('Canvas kosong, tidak ada yang disimpan.', 'error');
+                return;
+            }
+
+            const name = prompt("Masukkan nama campaign:", "Campaign Baru " + (CRMState.campaigns.length + 1));
+            
+            if(name) {
+                const campaignData = Array.from(blocks).map(block => {
+                    return {
+                        type: block.dataset.type,
+                        content: block.innerHTML,
+                        styles: block.style.cssText
+                    };
+                });
+
+                const newCampaign = {
+                    id: Date.now(),
+                    name: name,
+                    type: 'custom',
+                    status: 'draft',
+                    audience: 'All Contacts',
+                    sent: 0,
+                    total: CRMState.contacts.length,
+                    openRate: 0,
+                    clickRate: 0,
+                    sendDate: new Date().toISOString().split('T')[0],
+                    revenue: 0,
+                    data: campaignData
+                };
+
+                CRMState.campaigns.push(newCampaign);
+                showToast('Campaign berhasil disimpan!');
+                navTo('campaign-history');
+            }
+        }
+
+        // Mobile detection
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        // Initialize mobile features if on mobile
+        if (isMobileDevice()) {
+            document.body.classList.add('mobile-device');
+            // Add mobile-specific optimizations
+        }
+
+        // Make draggable items work
+        document.querySelectorAll('.draggable-item').forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                e.dataTransfer.setData('type', this.dataset.type);
+            });
+        });
+    </script>
+</body>
+</html>
